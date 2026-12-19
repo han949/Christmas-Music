@@ -177,8 +177,15 @@ button:active { transform: scale(.94); }
   border: var(--border);
   min-height: 43px;
 }
-.snow-switch { width: auto; border-radius: 24px; gap: 9px; padding: 0 15px; font-size: 14px; }
-.snow-switch .icon, .fullscreen .icon { width: 19px; height: 19px; }
+.motion-switch, .snow-switch { width: auto; border-radius: 24px; gap: 9px; padding: 0 15px; font-size: 14px; }
+.atmosphere .icon { width: 19px; height: 19px; }
+.motion-switch .icon { color: var(--gold); }
+.atmosphere .motion-switch.ready {
+  background: #ffdda1;
+  color: #19263c;
+  font-weight: 600;
+}
+.motion-switch.ready .icon { color: inherit; }
 .toggle {
   width: 30px;
   border-radius: 20px;
@@ -539,8 +546,8 @@ dialog::backdrop { background: #000b2147; }
   .brand img { transform: translateY(-2px); }
   .atmosphere { gap: 8px; }
   .atmosphere button { min-height: 36px; }
-  .snow-switch { gap: 6px; font-size: 12px; padding: 0 10px; }
-  .snow-switch .icon, .fullscreen .icon { width: 16px; height: 16px; }
+  .motion-switch, .snow-switch { gap: 6px; font-size: 12px; padding: 0 10px; }
+  .atmosphere .icon { width: 16px; height: 16px; }
   .toggle { margin-left: 0; }
   .fullscreen { width: 36px; }
   .topbar { top: max(2.9%, calc(env(safe-area-inset-top) + 10px)); }
@@ -631,6 +638,28 @@ dialog::backdrop { background: #000b2147; }
   .player { grid-template-columns: minmax(0, 1fr) 41% auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .moon-disc, #flight { display: none; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  body:not(.motion-enabled) .moon-disc, body:not(.motion-enabled) #flight { display: none; }
+  body:not(.motion-enabled) *, body:not(.motion-enabled) *::before, body:not(.motion-enabled) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .atmosphere { gap: 8px; }
+  .motion-switch, .snow-switch { padding-inline: 10px; gap: 6px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 440px),
+       (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4/5) and (max-width: 1460px) {
+  .snow-switch > span:not(.toggle) { display: none; }
+  .motion-switch .icon { display: none; }
+}
+/* Leave the star above the tree clear on compact landscape screens. */
+@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4/5) and (max-width: 1160px) {
+  .atmosphere { position: relative; min-width: 116px; }
+  .motion-switch { flex: 1; }
+  .snow-switch { position: absolute; left: 0; top: calc(100% + 8px); width: 100%; }
+  .snow-switch > span:not(.toggle) { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 375px) {
+  .brand { font-size: 18px; gap: 4px; }
+  .atmosphere { gap: 5px; }
+  .motion-switch, .snow-switch { padding-inline: 7px; }
 }

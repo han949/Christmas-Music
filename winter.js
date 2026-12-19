@@ -2,8 +2,9 @@
 
 // The illustration is stationary. Smoke, starlight and window light belong to the
 // picture's coordinates, while the falling snow extends to the edge of the viewport.
-function startWinterScene(savedSnow, onChange) {
+function startWinterScene(read, save) {
   const button = document.getElementById('snow-switch');
+  const motion = document.getElementById('motion-switch');
   const snow = document.getElementById('snow').getContext('2d');
   const air = document.getElementById('air').getContext('2d');
   const picture = document.querySelector('.village');
@@ -144,8 +145,9 @@ function startWinterScene(savedSnow, onChange) {
     spot(ctx, 0, 0, 32, '255,252,232', .12);
   });
 
-  let reduced = still.matches;
-  let enabled = savedSnow && !reduced;
+  let savedSnow = read('snow', true);
+  let allowMotion = read('allowMotion', false) === true;
+  let reduced, enabled;
   let scene, box, width, height, scale, pixelRatio;
   let frame, previous, clock = 0, lastSky = -1;
   let nextMeteor = 14.3;
@@ -370,19 +372,33 @@ function startWinterScene(savedSnow, onChange) {
     frame = requestAnimationFrame(tick);
   }
 
+  // Keep the browser preference as the default. Snow can also run by itself.
+  function applyMotionPreference(prefersStill) {
+    reduced = prefersStill && !allowMotion;
+    enabled = !reduced && savedSnow;
+    motion.hidden = !prefersStill;
+    motion.querySelector('span').textContent = reduced ? '开启动效' : '关闭动效';
+    motion.title = reduced ? '系统偏好减少动态效果。点击在音乐盒中开启雪橇和树灯动画' : '恢复系统的减少动态效果设置';
+    motion.classList.toggle('ready', reduced);
+    document.body.classList.toggle('motion-enabled', allowMotion);
+    sync();
+  }
+
   button.addEventListener('click', () => {
     enabled = savedSnow = !enabled;
-    onChange(enabled);
+    save('snow', enabled);
     sync();
   });
-  still.addEventListener('change', event => {
-    reduced = event.matches;
-    enabled = !reduced && savedSnow;
-    sync();
+  motion.addEventListener('click', () => {
+    allowMotion = !allowMotion;
+    save('allowMotion', allowMotion);
+    if (allowMotion) flight?.replay(clock);
+    applyMotionPreference(still.matches);
   });
+  still.addEventListener('change', event => applyMotionPreference(event.matches));
   document.addEventListener('visibilitychange', sync);
   picture.addEventListener('load', size);
   window.addEventListener('resize', size);
   size();
-  sync();
+  applyMotionPreference(still.matches);
 }

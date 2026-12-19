@@ -349,5 +349,15 @@ function createSleigh(canvas) {
     }
     pen.restore();
   }
-  return { resize, draw, clear };
+  // Start in view when someone explicitly asks to see the lights and sleigh.
+  function replay(t) {
+    trip = 0;
+    crossing = true;
+    direction = 1;
+    duration = view.wide ? 12.4 : 10.6;
+    departure = t - (view.wide ? 3.2 : 1.8);
+    buildRoute();
+  }
+
+  return { resize, draw, clear, replay };
 }

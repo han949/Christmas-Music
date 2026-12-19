@@ -345,4 +345,4 @@ document.addEventListener('fullscreenchange', () => {
 
 select(0, false);
 
-startWinterScene(read('snow', true), enabled => save('snow', enabled));
+startWinterScene(read, save);

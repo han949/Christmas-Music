@@ -7,14 +7,17 @@
   <meta name="description" content="Noël Music 圣诞音乐盒。雪落小镇，灯火亮起，听六首圣诞器乐曲，或播放你喜欢的音乐。">
   <title>Noël Music · 圣诞音乐盒</title>
   <link rel="icon" href="assets/images/fir.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script defer src="sleigh.js"></script>
-  <script defer src="winter.js?v=4"></script>
-  <script defer src="player.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="sleigh.js?v=2"></script>
+  <script defer src="winter.js?v=5"></script>
+  <script defer src="player.js?v=3"></script>
 </head>
 <body>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="symbols">
     <defs>
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path d="M9.5 4.5C10.5 11 11 12 17 13c-6 1-6.5 2-7.5 8.5C8.5 15 8 14 2 13c6-1 6.5-2 7.5-8.5ZM18.5 2v7m-3.5-3.5h7M19 17v4m-2-2h4"/>
+      </symbol>
       <symbol id="i-snow" viewBox="0 0 24 24">
         <path d="M12 1v22M8.8 3 12 6.2 15.2 3M8.8 21l3.2-3.2 3.2 3.2M2.5 6.5l19 11M2.5 10.3l4.4-1.2-1.1-4.3M18.2 19.2l-1.1-4.3 4.4-1.2M2.5 17.5l19-11M5.8 19.2l1.1-4.3-4.4-1.2M21.5 10.3l-4.4-1.2 1.1-4.3"/>
       </symbol>
@@ -81,6 +84,10 @@
     <header class="topbar">
       <div class="brand" lang="fr"><img width="34" height="38" alt="" src="assets/images/fir.svg">Noël Music</div>
       <div class="atmosphere">
+        <button class="motion-switch" type="button" id="motion-switch" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <span>开启动效</span>
+        </button>
         <button class="snow-switch" type="button" id="snow-switch" role="switch" aria-checked="true" aria-label="飘雪" title="切换飘雪效果">
           <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
           <span>飘雪</span>
