@@ -7,10 +7,12 @@
   <meta name="description" content="Noël Music 圣诞音乐盒。雪落小镇，灯火亮起，听六首圣诞器乐曲，或播放你喜欢的音乐。">
   <title>Noël Music · 圣诞音乐盒</title>
   <link rel="icon" href="assets/images/fir.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="sleigh.js?v=2"></script>
-  <script defer src="winter.js?v=5"></script>
-  <script defer src="player.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="preload" as="image" href="assets/images/santa.webp">
+  <link rel="preload" as="image" href="assets/images/reindeer.webp">
+  <script defer src="sleigh.js?v=6"></script>
+  <script defer src="winter.js?v=6"></script>
+  <script defer src="player.js?v=6"></script>
 </head>
 <body>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="symbols">
@@ -84,9 +86,9 @@
     <header class="topbar">
       <div class="brand" lang="fr"><img width="34" height="38" alt="" src="assets/images/fir.svg">Noël Music</div>
       <div class="atmosphere">
-        <button class="motion-switch" type="button" id="motion-switch" hidden>
+        <button class="motion-switch" type="button" id="motion-switch">
           <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
-          <span>开启动效</span>
+          <span>关闭动效</span>
         </button>
         <button class="snow-switch" type="button" id="snow-switch" role="switch" aria-checked="true" aria-label="飘雪" title="切换飘雪效果">
           <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>

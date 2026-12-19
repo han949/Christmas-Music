@@ -151,6 +151,10 @@ button:active { transform: scale(.94); }
 }
 #snow { z-index: -1; }
 #air { mix-blend-mode: screen; }
+.motion-paused .moon-disc, .motion-paused #flight { display: none; }
+.motion-paused .starlight,
+.motion-paused .landscape::before,
+.motion-paused .landscape::after { animation: none; }
 
 /* Header */
 .topbar, .brand, .atmosphere, .volume, .utilities, .controls, .track, .timeline, .sheet-head, .filters {
@@ -169,7 +173,7 @@ button:active { transform: scale(.94); }
   text-shadow: 0 1px 15px #051530;
 }
 .brand img { width: 1.08em; height: auto; transform: translateY(-3px); }
-.atmosphere { gap: 14px; }
+.atmosphere { gap: 8px; }
 .atmosphere button {
   background: rgba(12, 29, 53, .47);
   backdrop-filter: blur(14px);
@@ -177,7 +181,7 @@ button:active { transform: scale(.94); }
   border: var(--border);
   min-height: 43px;
 }
-.motion-switch, .snow-switch { width: auto; border-radius: 24px; gap: 9px; padding: 0 15px; font-size: 14px; }
+.motion-switch, .snow-switch { width: auto; border-radius: 24px; gap: 6px; padding: 0 10px; font-size: 14px; white-space: nowrap; }
 .atmosphere .icon { width: 19px; height: 19px; }
 .motion-switch .icon { color: var(--gold); }
 .atmosphere .motion-switch.ready {
@@ -489,8 +493,8 @@ dialog::backdrop { background: #000b2147; }
     --i: 67.49% 56.23%; --j: 59.39% 61.54%; --k: 36.62% 63.54%; --l: 69.60% 62.41%;
   }
   .starlight { width: 32%; left: 56.1%; top: 38.1%; }
-  .greeting { left: 50%; top: 21%; width: min(74vw, 33vh); width: min(74vw, 33dvh); }
-  .edition { font-size: clamp(12px, 1.7vh, 17px); margin-top: 1.5vh; }
+  .greeting { left: 50%; top: 19.3%; width: min(74vw, 30vh); width: min(74vw, 30dvh); }
+  .edition { font-size: clamp(12px, 1.7vh, 17px); margin-top: .8vh; }
   .edition span { width: 3.4em; }
   .scene::before { background: linear-gradient(0deg, rgba(2, 13, 37, .42), transparent 26%); }
 }
@@ -544,9 +548,8 @@ dialog::backdrop { background: #000b2147; }
   :root { --gutter: 4.6vw; }
   .brand { font-size: 22px; gap: 7px; }
   .brand img { transform: translateY(-2px); }
-  .atmosphere { gap: 8px; }
   .atmosphere button { min-height: 36px; }
-  .motion-switch, .snow-switch { gap: 6px; font-size: 12px; padding: 0 10px; }
+  .motion-switch, .snow-switch { font-size: 12px; }
   .atmosphere .icon { width: 16px; height: 16px; }
   .toggle { margin-left: 0; }
   .fullscreen { width: 36px; }
@@ -560,12 +563,18 @@ dialog::backdrop { background: #000b2147; }
   .controls .icon { width: 20px; height: 20px; }
   .play .icon { width: 26px; height: 26px; }
 }
+@media (max-width: 440px), (min-aspect-ratio: 4/5) and (max-width: 1460px) {
+  .snow-switch > span:not(.toggle), .motion-switch .icon { display: none; }
+}
+@media (max-width: 375px) {
+  .brand { font-size: 18px; gap: 4px; }
+  .atmosphere { gap: 5px; }
+  .motion-switch, .snow-switch { padding-inline: 7px; }
+}
 @media (max-width: 370px) {
   .player { padding-inline: 12px; }
   .track { gap: 7px; }
   .cover { width: 43px; }
-  .brand { font-size: 19px; }
-  .snow-switch > span:not(.toggle) { display: none; }
   .utilities { gap: 2px; }
   .description h2 { font-size: 17px; }
   .filters { gap: 14px; }
@@ -574,7 +583,7 @@ dialog::backdrop { background: #000b2147; }
   :root { --height: 154px; --foot: max(10px, env(safe-area-inset-bottom)); --play: 44px; }
   .player { padding-block: 10px; row-gap: 5px; }
   .track .cover { width: 45px; }
-  .greeting { top: 21%; width: 31dvh; }
+  .greeting { top: 19.5%; width: 28dvh; }
   .landscape { height: 96%; mask-image: linear-gradient(black 89%, transparent); }
 }
 @media (max-height: 830px) and (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5) {
@@ -582,18 +591,27 @@ dialog::backdrop { background: #000b2147; }
   .edition { display: none; }
   .landscape { height: 94%; mask-image: linear-gradient(black 89%, transparent); }
 }
-@media (max-height: 619px) and (max-aspect-ratio: 4/5) {
+@media (max-height: 720px) and (max-aspect-ratio: 3/5),
+       (min-aspect-ratio: 1/2) and (max-aspect-ratio: 3/5) {
   .edition { display: none; }
-  .greeting { top: 21.5%; width: 29dvh; }
+  .greeting { top: 20%; width: 27dvh; }
 }
 @media (max-width: 860px) and (min-width: 561px) and (min-height: 631px) and (min-aspect-ratio: 81/100) {
   .landscape { height: 83%; top: 0; mask-image: linear-gradient(black 90%, transparent); }
   .greeting { top: 39%; width: 39%; }
 }
-@media (max-width: 960px) and (min-aspect-ratio: 4/5) {
+/* Leave the star above the tree clear on compact landscape screens. */
+@media (min-aspect-ratio: 4/5) and (max-width: 1160px) {
+  .atmosphere { position: relative; min-width: 116px; }
+  .motion-switch { flex: 1; }
+  .snow-switch { position: absolute; left: 0; top: calc(100% + 8px); width: 100%; }
+  .snow-switch > span:not(.toggle) { display: inline; }
+}
+@media (min-aspect-ratio: 4/5) and (max-width: 600px) {
+  .topbar { align-items: flex-start; }
+  .atmosphere { flex-direction: column; align-items: flex-end; min-width: 0; gap: 5px; }
+  .motion-switch, .snow-switch { position: static; width: 66px; font-size: 12px; }
   .snow-switch > span:not(.toggle) { display: none; }
-  .snow-switch { gap: 5px; padding-inline: 10px; }
-  .atmosphere { gap: 8px; }
 }
 @media (max-height: 630px) and (min-aspect-ratio: 4/5) {
   :root { --gutter: 3.3vw; --height: 88px; --foot: 14px; --play: 44px; --player-width: calc(100% - 2 * var(--gutter)); }
@@ -638,28 +656,6 @@ dialog::backdrop { background: #000b2147; }
   .player { grid-template-columns: minmax(0, 1fr) 41% auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body:not(.motion-enabled) .moon-disc, body:not(.motion-enabled) #flight { display: none; }
-  body:not(.motion-enabled) *, body:not(.motion-enabled) *::before, body:not(.motion-enabled) *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-  .atmosphere { gap: 8px; }
-  .motion-switch, .snow-switch { padding-inline: 10px; gap: 6px; white-space: nowrap; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 440px),
-       (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4/5) and (max-width: 1460px) {
-  .snow-switch > span:not(.toggle) { display: none; }
-  .motion-switch .icon { display: none; }
-}
-/* Leave the star above the tree clear on compact landscape screens. */
-@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4/5) and (max-width: 1160px) {
-  .atmosphere { position: relative; min-width: 116px; }
-  .motion-switch { flex: 1; }
-  .snow-switch { position: absolute; left: 0; top: calc(100% + 8px); width: 100%; }
-  .snow-switch > span:not(.toggle) { display: inline; }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 375px) {
-  .brand { font-size: 18px; gap: 4px; }
-  .atmosphere { gap: 5px; }
-  .motion-switch, .snow-switch { padding-inline: 7px; }
+  *, *::before, *::after { transition: none !important; }
+  dialog[open], .meter i { animation: none; }
 }

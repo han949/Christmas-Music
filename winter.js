@@ -10,9 +10,8 @@ function startWinterScene(read, save) {
   const picture = document.querySelector('.village');
   const moonDisc = document.querySelector('.moon-disc');
   const flight = window.createSleigh?.(document.getElementById('flight'));
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   if (!snow || !air) {
-    button.hidden = true;
+    motion.hidden = button.hidden = true;
     return;
   }
 
@@ -145,9 +144,11 @@ function startWinterScene(read, save) {
     spot(ctx, 0, 0, 32, '255,252,232', .12);
   });
 
-  let savedSnow = read('snow', true);
-  let allowMotion = read('allowMotion', false) === true;
-  let reduced, enabled;
+  // Only an explicit choice in this player can stop the opening scene.
+  const mode = read('scene', 'full');
+  let paused = mode === 'paused' || mode === 'snow';
+  let savedSnow = read('snow', true) !== false;
+  let snowing = paused ? mode === 'snow' : savedSnow;
   let scene, box, width, height, scale, pixelRatio;
   let frame, previous, clock = 0, lastSky = -1;
   let nextMeteor = 14.3;
@@ -348,57 +349,54 @@ function startWinterScene(read, save) {
     clock += dt;
     const gust = Math.max(0, Math.sin(clock * .49 - 1.2)) ** 4;
     const wind = .17 + .28 * Math.sin(clock * .32) + .16 * Math.sin(clock * .82) + .41 * gust;
-    if (!reduced && clock - lastSky >= .04) {
+    if (!paused && clock - lastSky >= .04) {
       paintSky(clock, wind);
       lastSky = clock;
     }
-    if (enabled) paintSnow(clock, dt, wind);
-    if (!reduced) flight?.draw(clock);
+    if (snowing) paintSnow(clock, dt, wind);
+    if (!paused) flight?.draw(clock);
   }
 
   function sync() {
     cancelAnimationFrame(frame);
-    button.setAttribute('aria-checked', enabled);
-    button.title = enabled ? '关闭飘雪' : '开启飘雪';
+    button.setAttribute('aria-checked', snowing);
+    button.title = snowing ? '关闭飘雪' : '开启飘雪';
     snow.setTransform(1, 0, 0, 1, 0, 0);
     snow.clearRect(0, 0, snow.canvas.width, snow.canvas.height);
-    if (reduced) {
+    if (paused) {
       air.clearRect(0, 0, box.width, box.height);
       flight?.clear();
     }
-    if (document.hidden || (!enabled && reduced)) return;
+    if (document.hidden || (!snowing && paused)) return;
     previous = performance.now();
     lastSky = -1;
     frame = requestAnimationFrame(tick);
   }
 
-  // Keep the browser preference as the default. Snow can also run by itself.
-  function applyMotionPreference(prefersStill) {
-    reduced = prefersStill && !allowMotion;
-    enabled = !reduced && savedSnow;
-    motion.hidden = !prefersStill;
-    motion.querySelector('span').textContent = reduced ? '开启动效' : '关闭动效';
-    motion.title = reduced ? '系统偏好减少动态效果。点击在音乐盒中开启雪橇和树灯动画' : '恢复系统的减少动态效果设置';
-    motion.classList.toggle('ready', reduced);
-    document.body.classList.toggle('motion-enabled', allowMotion);
+  function applyMotionPreference() {
+    motion.querySelector('span').textContent = paused ? '开启动效' : '关闭动效';
+    motion.title = paused ? '开启雪橇和树灯动画' : '暂停全部背景动画';
+    motion.classList.toggle('ready', paused);
+    document.body.classList.toggle('motion-paused', paused);
     sync();
   }
 
   button.addEventListener('click', () => {
-    enabled = savedSnow = !enabled;
-    save('snow', enabled);
+    snowing = savedSnow = !snowing;
+    save('snow', snowing);
+    if (paused) save('scene', snowing ? 'snow' : 'paused');
     sync();
   });
   motion.addEventListener('click', () => {
-    allowMotion = !allowMotion;
-    save('allowMotion', allowMotion);
-    if (allowMotion) flight?.replay(clock);
-    applyMotionPreference(still.matches);
+    paused = !paused;
+    snowing = !paused && savedSnow;
+    save('scene', paused ? 'paused' : 'full');
+    if (!paused) flight?.replay();
+    applyMotionPreference();
   });
-  still.addEventListener('change', event => applyMotionPreference(event.matches));
   document.addEventListener('visibilitychange', sync);
   picture.addEventListener('load', size);
   window.addEventListener('resize', size);
   size();
-  applyMotionPreference(still.matches);
+  applyMotionPreference();
 }
