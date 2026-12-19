@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081b39">
+  <meta name="description" content="Noël Music 圣诞音乐盒。雪落小镇，灯火亮起，听六首圣诞器乐曲，或播放你喜欢的音乐。">
+  <title>Noël Music · 圣诞音乐盒</title>
+  <link rel="icon" href="assets/images/fir.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="symbols">
+    <defs>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M12 1v22M8.8 3 12 6.2 15.2 3M8.8 21l3.2-3.2 3.2 3.2M2.5 6.5l19 11M2.5 10.3l4.4-1.2-1.1-4.3M18.2 19.2l-1.1-4.3 4.4-1.2M2.5 17.5l19-11M5.8 19.2l1.1-4.3-4.4-1.2M21.5 10.3l-4.4-1.2 1.1-4.3"/>
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M9 3H4a1 1 0 0 0-1 1v5M15 3h5a1 1 0 0 1 1 1v5M9 21H4a1 1 0 0 1-1-1v-5m12 6h5a1 1 0 0 0 1-1v-5"/>
+      </symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24">
+        <path d="M3 9h6V3M21 9h-6V3M3 15h6v6m12-6h-6v6"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M20.5 5.1a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8A5.5 5.5 0 0 0 3.4 13l7.4 7.1q1.2 1.1 2.4 0l7.4-7.1a5.6 5.6 0 0 0-.1-7.9Z"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 4.65c0-1.6 1.62-2.44 2.97-1.67l12.02 7.33a1.97 1.97 0 0 1 0 3.38L8.97 21.02C7.62 21.8 6 20.95 6 19.35Z"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none"><rect x="5" y="3.5" width="5" height="17" rx="1.5"/><rect x="14" y="3.5" width="5" height="17" rx="1.5"/></g>
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24">
+        <path d="M4 5.8q0-2.1 1.9-1.1l10 6.15q1.8 1.15 0 2.3l-10 6.15Q4 20.4 4 18.2Z" stroke-width="1.2" fill="currentColor"/>
+        <path d="M19 5v14" stroke-width="3.1"/>
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M3 6h2c5.5 0 7.5 12 13 12h3l-3 3m0-6 3 3M3 18h2q2.2 0 4.7-3.3M14.2 9.4Q16.6 6 18 6h3l-3-3m0 6 3-3"/>
+      </symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24">
+        <path d="m16 2 3.5 3.5L16 9m3.5-3.5H7a4.5 4.5 0 0 0-4.5 4.6v2.4m5.5 9L4.5 18 8 14.5M4.5 18H17a4.5 4.5 0 0 0 4.5-4.6V11"/>
+      </symbol>
+      <symbol id="i-repeat-one" viewBox="0 0 24 24">
+        <use href="#i-repeat"/><path d="m10.9 10.6 1.5-1.1v4.4"/>
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="M2.2 9.5a1 1 0 0 1 1-1h3.3l4.7-4a.7.7 0 0 1 1.1.6v13.8a.7.7 0 0 1-1.1.6l-4.7-4H3.2a1 1 0 0 1-1-1Z"/>
+        <path d="M16 8a6.1 6.1 0 0 1 0 8m3-11a10.6 10.6 0 0 1 0 14"/>
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M2.2 9.5a1 1 0 0 1 1-1h3.3l4.7-4a.7.7 0 0 1 1.1.6v13.8a.7.7 0 0 1-1.1.6l-4.7-4H3.2a1 1 0 0 1-1-1Z"/>
+        <path d="m16.5 9.5 5 5m-5 0 5-5"/>
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 5h17M3 12h10M3 19h8"/>
+        <path stroke="none" fill="currentColor" d="M16 11.4q0-1.4 1.3-.7l5.1 3.3q1.3.9 0 1.7L17.3 19q-1.3.8-1.3-.7Z"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="17" cy="16" rx="3" ry="2.6"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main class="scene">
+    <div class="landscape" aria-hidden="true">
+      <picture>
+        <source media="(min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5)" srcset="assets/images/village-tablet.webp">
+        <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/village-portrait.webp">
+        <img class="village" fetchpriority="high" src="assets/images/village.webp" alt="">
+      </picture>
+      <div class="starlight"></div>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <header class="topbar">
+      <div class="brand" lang="fr"><img width="34" height="38" alt="" src="assets/images/fir.svg">Noël Music</div>
+      <div class="atmosphere">
+        <button class="snow-switch" type="button" id="snow-switch" role="switch" aria-checked="true" aria-label="飘雪" title="切换飘雪效果">
+          <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
+          <span>飘雪</span>
+          <span class="toggle"></span>
+        </button>
+        <button class="fullscreen" type="button" id="fullscreen" aria-label="进入全屏" title="进入全屏">
+          <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="greeting">
+      <h1><img width="1536" height="1024" src="assets/images/merry-christmas.webp" fetchpriority="high" alt="Merry Christmas"></h1>
+      <p class="edition"><span></span>圣诞音乐盒<span></span></p>
+    </div>
+
+    <section class="player" aria-label="音乐播放器">
+      <div class="track">
+        <div class="cover" id="cover" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></div>
+        <div class="description" aria-live="polite" aria-atomic="true">
+          <h2 id="current-title" lang="en">Jingle Bells</h2>
+          <div class="track-detail"><span id="current-subtitle">铃儿响叮当</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <button class="favorite" id="favorite" type="button" aria-label="喜欢" title="喜欢" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+        </button>
+      </div>
+      <div class="controls">
+        <button type="button" id="shuffle" aria-pressed="false" aria-label="随机播放" title="随机播放">
+          <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+        </button>
+        <button type="button" id="prev" aria-label="上一首" title="上一首">
+          <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <button type="button" id="play" class="play" aria-label="播放" title="播放">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="下一首" title="下一首">
+          <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <button type="button" id="repeat" aria-label="循环播放" title="循环播放">
+          <svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>
+        </button>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" min="0" max="107" step="0.1" value="0" aria-label="播放进度">
+        <span id="duration">1:47</span>
+      </div>
+      <div class="utilities">
+        <div class="volume">
+          <button type="button" id="mute" aria-label="静音" title="静音">
+            <svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>
+          </button>
+          <input type="range" id="volume" aria-label="音量" min="0" max="100" value="72">
+        </div>
+        <button type="button" id="queue" aria-label="打开歌单" aria-controls="playlist" aria-haspopup="dialog" aria-expanded="false" title="打开歌单">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+          <span>歌单</span>
+        </button>
+      </div>
+    </section>
+    <audio id="audio" preload="metadata"></audio>
+    <div class="toast" id="notice" role="status"></div>
+    <noscript>请启用 JavaScript 来播放音乐。</noscript>
+  </main>
+
+  <dialog id="playlist" aria-labelledby="playlist-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="playlist-title">圣诞歌单</h2>
+        <button type="button" id="close" title="关闭歌单" aria-label="关闭歌单" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="filters" role="group" aria-label="筛选歌单">
+        <button type="button" id="all" aria-pressed="true">全部 <span id="count">6</span></button>
+        <button type="button" id="liked" aria-pressed="false">喜欢 <span id="like-count">0</span></button>
+        <button type="button" id="add"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>本地音乐</button>
+      </div>
+      <div class="songs">
+        <ol id="songs"></ol>
+        <p id="empty" hidden>点亮歌曲旁的爱心，就可以在这里找到它。</p>
+      </div>
+      <div class="toast" role="status" id="playlist-notice"></div>
+      <input type="file" id="files" hidden multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac">
+    </div>
+  </dialog>
+
+  <template id="row">
+    <li>
+      <button class="song" type="button">
+        <span class="cover" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span>
+        <span class="description"><span class="song-name"></span><span class="subtitle"></span></span>
+        <span class="length"></span>
+      </button>
+      <button class="favorite" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
