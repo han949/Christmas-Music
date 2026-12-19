@@ -20,7 +20,6 @@ const volume = byId('volume');
 const repeat = byId('repeat');
 const favorite = byId('favorite');
 const shuffle = byId('shuffle');
-const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem('noel.' + key)) ?? fallback; }
@@ -346,72 +345,4 @@ document.addEventListener('fullscreenchange', () => {
 
 select(0, false);
 
-// Render in CSS coordinates so high-DPI phones only need a small number of flakes.
-function winterSky() {
-  const button = byId('snow-switch');
-  const canvas = byId('snow');
-  const context = canvas.getContext('2d');
-  if (!context) {
-    button.hidden = true;
-    return;
-  }
-  let enabled = read('snow', !prefersStill.matches);
-  let width, height, frame, previous;
-  let flakes = [];
-
-  function size() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const ratio = Math.min(window.devicePixelRatio, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = Array.from({length: Math.min(210, Math.floor(width * height / 8500))}, () => {
-      const depth = Math.random() ** 2;
-      return {
-        x: Math.random() * width, y: Math.random() * height, r: .65 + depth * 1.95,
-        speed: 13 + 43 * depth, phase: Math.random() * Math.PI * 2, light: .28 + Math.random() * .46,
-      };
-    });
-  }
-
-  function draw(now) {
-    frame = requestAnimationFrame(draw);
-    if (now - previous < 30) return;
-    const dt = Math.min((now - previous) / 1000, .08);
-    previous = now;
-    context.clearRect(0, 0, width, height);
-    context.fillStyle = '#fff';
-    for (const flake of flakes) {
-      flake.y += flake.speed * dt;
-      flake.x += (Math.cos(now * .00085 + flake.phase) * 12 - 6) * dt;
-      if (flake.y > height + 4) { flake.y = -4; flake.x = Math.random() * width; }
-      if (flake.x < -4) flake.x = width + 4;
-      context.globalAlpha = flake.light * (.84 + .16 * Math.cos(now * .0016 + flake.phase));
-      context.beginPath();
-      context.arc(flake.x, flake.y, flake.r, 0, 2 * Math.PI);
-      context.fill();
-    }
-  }
-
-  function sync() {
-    cancelAnimationFrame(frame);
-    button.setAttribute('aria-checked', enabled);
-    context.clearRect(0, 0, width, height);
-    if (enabled && !document.hidden) {
-      previous = performance.now();
-      frame = requestAnimationFrame(draw);
-    }
-  }
-
-  button.addEventListener('click', () => {
-    enabled = !enabled;
-    save('snow', enabled);
-    sync();
-  });
-  document.addEventListener('visibilitychange', sync);
-  window.addEventListener('resize', size);
-  size();
-  sync();
-}
-winterSky();
+startWinterScene(read('snow', true), enabled => save('snow', enabled));
