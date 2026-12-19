@@ -107,7 +107,8 @@ function startWinterScene(savedSnow, onChange) {
     spot(ctx, 0, 0, 32, '255,252,232', .12);
   });
 
-  let enabled = savedSnow && !still.matches;
+  let reduced = still.matches;
+  let enabled = savedSnow && !reduced;
   let scene, box, width, height, scale, pixelRatio;
   let frame, previous, clock = 0, lastSky = -1;
   let nextMeteor = 2.3;
@@ -273,7 +274,7 @@ function startWinterScene(savedSnow, onChange) {
     clock += dt;
     const gust = Math.max(0, Math.sin(clock * .49 - 1.2)) ** 4;
     const wind = .17 + .28 * Math.sin(clock * .32) + .16 * Math.sin(clock * .82) + .41 * gust;
-    if (!still.matches && clock - lastSky >= .04) {
+    if (!reduced && clock - lastSky >= .04) {
       paintSky(clock, wind);
       lastSky = clock;
     }
@@ -286,8 +287,8 @@ function startWinterScene(savedSnow, onChange) {
     button.title = enabled ? '关闭飘雪' : '开启飘雪';
     snow.setTransform(1, 0, 0, 1, 0, 0);
     snow.clearRect(0, 0, snow.canvas.width, snow.canvas.height);
-    if (still.matches) air.clearRect(0, 0, box.width, box.height);
-    if (document.hidden || (!enabled && still.matches)) return;
+    if (reduced) air.clearRect(0, 0, box.width, box.height);
+    if (document.hidden || (!enabled && reduced)) return;
     previous = performance.now();
     lastSky = -1;
     frame = requestAnimationFrame(tick);
@@ -298,8 +299,9 @@ function startWinterScene(savedSnow, onChange) {
     onChange(enabled);
     sync();
   });
-  still.addEventListener('change', () => {
-    enabled = !still.matches && savedSnow;
+  still.addEventListener('change', event => {
+    reduced = event.matches;
+    enabled = !reduced && savedSnow;
     sync();
   });
   document.addEventListener('visibilitychange', sync);
