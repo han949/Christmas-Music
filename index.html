@@ -7,8 +7,9 @@
   <meta name="description" content="Noël Music 圣诞音乐盒。雪落小镇，灯火亮起，听六首圣诞器乐曲，或播放你喜欢的音乐。">
   <title>Noël Music · 圣诞音乐盒</title>
   <link rel="icon" href="assets/images/fir.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="winter.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script defer src="sleigh.js"></script>
+  <script defer src="winter.js?v=4"></script>
   <script defer src="player.js?v=2"></script>
 </head>
 <body>
@@ -71,6 +72,8 @@
         <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/village-portrait.webp">
         <img class="village" fetchpriority="high" src="assets/images/village.webp" alt="">
       </picture>
+      <div class="moon-disc" hidden></div>
+      <canvas id="flight"></canvas>
       <div class="starlight"></div>
       <canvas id="air"></canvas>
     </div>
